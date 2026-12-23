@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: csc build (0 warnings) + unit tests (no GUI) + SHA256
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show environment info
+        shell: powershell
+        run: |
+          $PSVersionTable.PSVersion.ToString()
+          & "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /version
+          Write-Host "Host CPU identifier: $env:PROCESSOR_IDENTIFIER"
+
+      - name: Build and run unit tests (csc.exe, zero warnings, never launches GUI)
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $env:GITHUB_WORKSPACE 'tests\Run-Tests.ps1')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify release EXE integrity and compute SHA256
+        shell: powershell
+        id: hash
+        run: |
+          $exe = Join-Path $env:GITHUB_WORKSPACE "build\LiteMonitor.exe"
+          if (-not (Test-Path -LiteralPath $exe)) { throw "LiteMonitor.exe missing at $exe" }
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash
+          $size = (Get-Item -LiteralPath $exe).Length
+          Write-Host "LiteMonitor.exe Size   = $size bytes"
+          Write-Host "LiteMonitor.exe SHA256 = $hash"
+          "size_bytes=$size" >> $env:GITHUB_OUTPUT
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "## LiteMonitor-Universal CI Summary`n`n- **Compiler**: built-in .NET Framework 4.x csc.exe (langversion:5, /warn:4, /warnaserror+)`n- **Warnings / Errors**: 0 / 0 (enforced by Run-Tests.ps1)`n- **Unit tests**: all groups PASS (GUI never launched)`n- **LiteMonitor.exe size**: $size bytes`n- **LiteMonitor.exe SHA256**: ``$hash``"
+
+      - name: Upload CI build artifact (for inspection only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiteMonitor-Universal-CI-${{ github.sha }}
+          path: build/LiteMonitor.exe
+          retention-days: 7
+          if-no-files-found: error

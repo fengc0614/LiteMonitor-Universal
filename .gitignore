@@ -1,0 +1,24 @@
+# Build outputs and local test artifacts
+build/
+build_logs/
+dist/
+upstream_reference/
+*.exe
+*.pdb
+*.obj
+
+# Local user configuration (generated per user at runtime, never commit)
+config.ini
+config.ini.bak
+
+# IDE / OS files
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+
+# Zip archives produced locally
+*.zip
+# Local adaptation / rollback audit report (contains machine-specific evidence paths)
+LiteMonitor_通用版适配与开源体检报告_*.md

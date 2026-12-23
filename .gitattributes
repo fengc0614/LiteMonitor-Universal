@@ -1,0 +1,9 @@
+* text=auto
+*.p text eol=lf
+*.inc text eol=lf
+COPYING text eol=lf
+*.cs text eol=crlf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.bin binary
+*.ico binary
