@@ -26,7 +26,9 @@ jobs:
         shell: powershell
         run: |
           $PSVersionTable.PSVersion.ToString()
-          & "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /version
+          $csc = Join-Path $env:SystemRoot "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (-not (Test-Path -LiteralPath $csc)) { throw "csc.exe not found at $csc" }
+          Write-Host ("csc.exe FileVersion: " + (Get-Item -LiteralPath $csc).VersionInfo.FileVersion)
           Write-Host "Host CPU identifier: $env:PROCESSOR_IDENTIFIER"
 
       - name: Build and run unit tests (csc.exe, zero warnings, never launches GUI)
