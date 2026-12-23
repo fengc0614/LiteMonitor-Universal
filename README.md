@@ -1,4 +1,15 @@
-# LiteMonitor Universal — Windows 全硬件轻量桌面监控（开源版）
+# LiteMonitor Universal｜Windows 极致轻量桌面硬件监控小组件
+
+<div align="center">
+
+<p><strong>Ultra-lightweight native C# Windows desktop hardware monitor — Dynamic Island / Card widget, dual themes, Intel &amp; AMD ready, zero telemetry.</strong></p>
+
+[![Release](https://img.shields.io/badge/release-v1.0.0-0078D4.svg)](https://github.com/fengc0614/LiteMonitor-Universal/releases/tag/v1.0.0)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4.svg)](https://github.com/fengc0614/LiteMonitor-Universal)
+[![Framework](https://img.shields.io/badge/.NET%20Framework-4.x-512BD4.svg)](https://github.com/fengc0614/LiteMonitor-Universal)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+
+</div>
 
 > [!WARNING]
 > **免责声明 / DISCLAIMER — 使用前请必读**
@@ -30,6 +41,27 @@
 纯原生 C# / .NET Framework 4.x 编写的极简桌面性能监控悬浮组件，零 Electron / Chromium / WebView2 / React / Node 依赖，无臃肿第三方硬件监控库、无高危旧式内核驱动。
 
 本通用版保留了原自用版的全部视觉与交互细节（毛玻璃双主题、`262×258` 竖版卡 / `248×38` 灵动岛胶囊、正交全屏隐藏与非对称防抖、托盘单击唤醒、PerMonitorV2 高分屏适配、退出时完整释放 Timer / GDI / 句柄），并新增 **Intel + AMD Ryzen CPU 自动分流**、**NVIDIA / AMD / Intel 显卡全平台兜底** 与 **无界面 `--diag` 诊断模式**。
+
+## 界面预览 / Screenshots
+
+<div align="center">
+  <p><strong>双主题竖版卡 · 实时状态点与悬停切换工具条</strong></p>
+  <img src="docs/images/hero-cards.png" alt="LiteMonitor 珍珠白与黑曜石双主题竖版卡片预览" width="860" />
+  <br />
+  <sub><em>Pearl White &amp; Obsidian Cards with status dot and hover toolbar</em></sub>
+  <br /><br />
+
+  <p><strong>灵动岛胶囊 · 纯净态与悬停工具条态（2×2）</strong></p>
+  <img src="docs/images/pill-modes.png" alt="LiteMonitor 灵动岛纯净态与悬停工具条态展示" width="760" />
+  <br />
+  <sub><em>Dynamic Island (248×38) in clean and hover-toolbar states</em></sub>
+  <br /><br />
+
+  <p><strong>右键菜单 · 形态/主题切换与功能菜单展示</strong></p>
+  <img src="docs/images/menu-showcase.png" alt="LiteMonitor 完整右键菜单功能展示" width="780" />
+  <br />
+  <sub><em>Context menu: card/pill switch, theme switch and quick controls</em></sub>
+</div>
 
 ### 隐私与安全承诺
 - **100% 离线运行 · 零联网 · 零遥测（Zero Telemetry）**：不收集、不上传任何硬件信息或使用数据（详见 [`SECURITY.md`](./SECURITY.md)）。
